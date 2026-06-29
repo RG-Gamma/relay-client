@@ -5,8 +5,8 @@ module Relay
   # (instead of texting STOP) — e.g. a "do not contact" toggle. No-ops when
   # relay is unconfigured.
   class OptOutWorker
-    include Sidekiq::Worker
-    sidekiq_options retry: 5
+    include Sidekiq::Job
+    sidekiq_options queue: "default", retry: 5
 
     def perform(phone, reason = "user disabled texts in app")
       client = Relay::Client.new

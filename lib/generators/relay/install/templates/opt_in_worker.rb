@@ -5,8 +5,8 @@ module Relay
   # inside the app — e.g. checks a box at signup. relay is phone-keyed; enqueue
   # this whenever you capture consent. No-ops when relay is unconfigured.
   class OptInWorker
-    include Sidekiq::Worker
-    sidekiq_options retry: 5
+    include Sidekiq::Job
+    sidekiq_options queue: "default", retry: 5
 
     def perform(phone, consent_text = nil, consent_url = nil)
       client = Relay::Client.new

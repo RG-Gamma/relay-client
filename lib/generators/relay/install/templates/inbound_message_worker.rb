@@ -8,8 +8,8 @@ module Relay
   # This is app-OWNED glue: only you know how a phone maps to a record and where
   # a message thread lives. Fill in the routing below.
   class InboundMessageWorker
-    include Sidekiq::Worker
-    sidekiq_options retry: 5
+    include Sidekiq::Job
+    sidekiq_options queue: "default", retry: 5
 
     def perform(phone, body, relay_message_id, received_at)
       # TODO: route the inbound reply for YOUR app, idempotently:
