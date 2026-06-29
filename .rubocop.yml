@@ -1,0 +1,47 @@
+AllCops:
+  TargetRubyVersion: 3.1
+  NewCops: enable
+  SuggestExtensions: false
+  Exclude:
+    - "lib/generators/**/templates/**/*"   # ERB templates, not real Ruby
+    - "vendor/**/*"
+    - "tmp/**/*"
+
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+
+Style/StringLiteralsInInterpolation:
+  EnforcedStyle: double_quotes
+
+# Documentation lives in the README + inline comments, not class headers.
+Style/Documentation:
+  Enabled: false
+
+Metrics/MethodLength:
+  Max: 25
+
+Metrics/AbcSize:
+  Max: 25
+
+# #handle maps each relay HTTP status to a typed error — the branches are the point.
+Metrics/CyclomaticComplexity:
+  Max: 9
+
+# secure_compare mirrors ActiveSupport::SecurityUtils.secure_compare by name.
+Naming/PredicateMethod:
+  Enabled: false
+
+# Dashed gem name → Bundler's default require is "relay-client", so the entry
+# file must be relay-client.rb (cannot be snake_case).
+Naming/FileName:
+  Exclude:
+    - "lib/relay-client.rb"
+
+# Specs are naturally long.
+Metrics/BlockLength:
+  Exclude:
+    - "spec/**/*"
+    - "*.gemspec"
+
+Layout/LineLength:
+  Max: 110

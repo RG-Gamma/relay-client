@@ -1,0 +1,30 @@
+
+========================================================================
+  relay-client installed. Finish wiring (the app-specific bits):
+========================================================================
+
+1. ENV / secrets — set these (deploy reads them from Secrets Manager):
+     RELAY_BASE_URL         relay instance API endpoint
+     RELAY_API_KEY          relay/<app>/prod/api-key
+     RELAY_WEBHOOK_SECRET   relay/<app>/prod/webhook-secret
+
+2. config/initializers/relay.rb
+     Finalize default_consent_text + default_consent_url (legal).
+
+3. db/migrate/*_add_relay_messaging_consent_*.rb
+     Review columns, then: bin/rails db:migrate
+
+4. app/workers/relay/inbound_message_worker.rb
+     Implement the TODO: route an inbound reply to your conversation model
+     (idempotent on relay_message_id).
+
+5. Send + consent in your domain code:
+     Relay::Client.new.send_message(to:, body:, idempotency_key:)
+     Relay::OptInWorker.perform_async(phone)   # at consent capture
+     Relay::OptOutWorker.perform_async(phone)  # at in-app opt-out
+     Gate your send UI on consent (rescue Relay::Errors::NoConsent / OptedOut).
+
+6. Set relay instance `app_webhook_url` to: https://<your-host>/relay/inbound
+
+Full guide + contract: https://github.com/RG-Gamma/relay-client#readme
+========================================================================
